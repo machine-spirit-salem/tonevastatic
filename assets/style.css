@@ -31,14 +31,17 @@ a.card .card-title h3{border-bottom:0;margin:0}
 .lang-switcher .button.active{opacity:1;border-bottom-color:#000}
 .lang-switcher .button:focus-visible{outline:2px solid #000;outline-offset:3px}
 
-/* gallery previews: grey at rest, colour wipes in from the left on hover */
+/* gallery previews: grey at rest, colour washes in diagonally from bottom left to top right on hover */
 a.card{position:relative}
 a.card:hover img{transform:none}
 @media (hover:hover){
   a.card::after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:1/1;pointer-events:none;
     backdrop-filter:grayscale(1) brightness(1.06) contrast(.94);-webkit-backdrop-filter:grayscale(1) brightness(1.06) contrast(.94);
-    clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.4,0,.2,1)}
-  a.card:hover::after,a.card:focus-visible::after{clip-path:inset(0 0 0 100%)}
+    -webkit-mask-image:linear-gradient(to top right,transparent 33%,#000 67%);mask-image:linear-gradient(to top right,transparent 33%,#000 67%);
+    -webkit-mask-size:300% 300%;mask-size:300% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:100% 0;mask-position:100% 0;
+    transition:mask-position 1.1s cubic-bezier(.4,0,.2,1),-webkit-mask-position 1.1s cubic-bezier(.4,0,.2,1)}
+  a.card:hover::after,a.card:focus-visible::after{-webkit-mask-position:0 100%;mask-position:0 100%}
 }
 @media (prefers-reduced-motion:reduce){a.card::after{transition:none}}
 /* gallery titles: underline draws in on hover, left to right */
@@ -46,4 +49,4 @@ a.card .card-title h3{width:fit-content;max-width:100%;padding-bottom:.25em;back
 a.card:hover .card-title h3,a.card:focus-visible .card-title h3{background-size:100% 1px}
 @media (prefers-reduced-motion:reduce){a.card .card-title h3,a.card img{transition:none}}
 /* build marker: its colour changes with every push (change the hue below) */
-.build-mark{--hue:137;font-size:.8em;line-height:1;padding:0!important;color:hsl(var(--hue) 70% 45%);list-style:none;user-select:none}
+.build-mark{--hue:274;font-size:.8em;line-height:1;padding:0!important;color:hsl(var(--hue) 70% 45%);list-style:none;user-select:none}
