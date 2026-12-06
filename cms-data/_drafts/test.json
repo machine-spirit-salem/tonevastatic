@@ -1,0 +1,20 @@
+{
+  "v": 2,
+  "section": "_drafts",
+  "slug": "test",
+  "bg": {
+    "title": "test",
+    "subtitle": "",
+    "year": "",
+    "credits": "",
+    "text": ""
+  },
+  "en": null,
+  "videos": [],
+  "images": [],
+  "assetDir": "assets/posts/draft-test",
+  "imported": false,
+  "cover": null,
+  "ogImage": "",
+  "coverId": null
+}
